@@ -1,7 +1,7 @@
 class Inimigo extends Animacao {
     
-    constructor(imagem, sprite, dx, dy, dWidth, dHeight, sWidth, sHeight) {
-        super(imagem, sprite, dx, dy, dWidth, dHeight, sWidth, sHeight);
+    constructor(imagem, sprite, dx, variacaoY, dWidth, dHeight, sWidth, sHeight) {
+        super(imagem, sprite, dx, variacaoY, dWidth, dHeight, sWidth, sHeight);
     }
 
     move() {

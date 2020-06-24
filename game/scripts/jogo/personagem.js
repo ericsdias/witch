@@ -1,17 +1,20 @@
 class Personagem extends Animacao {
 
-    constructor(imagem, sprite, dx, dy, dWidth, dHeight, sWidth, sHeight) {
-        super(imagem, sprite, dx, dy, dWidth, dHeight, sWidth, sHeight);
+    constructor(imagem, sprite, dx, variacaoY, dWidth, dHeight, sWidth, sHeight) {
+        super(imagem, sprite, dx, variacaoY, dWidth, dHeight, sWidth, sHeight);
 
-        this.yInicial = height - dHeight;
-        this.dy = this.yInicial;
+        this.yInicial = this.dy;
 
         this.velocidadeDoPulo = 0;
         this.gravidade = 3;
+        this.pulos = 0;
     }
 
     pula() {
-        this.velocidadeDoPulo = -30
+        if (this.pulos < 2) {
+            this.velocidadeDoPulo = -30;
+            this.pulos++;
+        }
     }
 
     aplicaGravidade() {
@@ -20,14 +23,34 @@ class Personagem extends Animacao {
 
         if (this.dy > this.yInicial) {
             this.dy = this.yInicial;
+            this.pulos = 0;
         }
     }
 
     estaColidindo(inimigo) {
         const precisao = .7;
+        // noFill()
+        // rect(
+        //     this.dx + 0.2 * this.dWidth,
+        //     this.dy + 0.2 * this.dHeight,
+        //     this.dWidth * precisao,
+        //     this.dHeight * precisao
+        // )
+        // rect(
+        //     inimigo.dx + 0.2 * inimigo.dWidth,
+        //     inimigo.dy + 0.2 * inimigo.dHeight,
+        //     inimigo.dWidth * precisao,
+        //     inimigo.dHeight * precisao
+        // )
         return collideRectRect(
-            this.dx, this.dy, this.dWidth * precisao, this.dHeight * precisao,
-            inimigo.dx, inimigo.dy, inimigo.dWidth * precisao, inimigo.dHeight * precisao
+            this.dx + 0.2 * this.dWidth,
+            this.dy + 0.2 * this.dHeight,
+            this.dWidth * precisao,
+            this.dHeight * precisao,
+            inimigo.dx + 0.2 * inimigo.dWidth,
+            inimigo.dy + 0.2 * inimigo.dHeight,
+            inimigo.dWidth * precisao,
+            inimigo.dHeight * precisao
         )
     }
 }

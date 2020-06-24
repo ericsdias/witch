@@ -1,10 +1,10 @@
 class Animacao {
     
-    constructor(imagem, sprite, dx, dy, dWidth, dHeight, sWidth, sHeight) {
+    constructor(imagem, sprite, dx, variacaoY, dWidth, dHeight, sWidth, sHeight) {
         this.imagem = imagem;
         this.sprite = sprite;
         this.dx = dx;
-        this.dy = height - dy;
+        this.dy = height - dHeight - variacaoY;
         this.dWidth = dWidth;
         this.dHeight = dHeight;
         this.sWidth = sWidth;
@@ -15,8 +15,8 @@ class Animacao {
 
     exibe() {
 
-        let sx = (this.posicao % this.sprite.x) * this.sWidth;
-        let sy = (parseInt(this.posicao / this.sprite.x) * this.sHeight);
+        let sx = (this.posicao % this.sprite.cols) * this.sWidth;
+        let sy = (parseInt(this.posicao / this.sprite.cols) * this.sHeight);
 
         image(this.imagem, this.dx, this.dy, this.dWidth, this.dHeight, sx, sy, this.sWidth, this.sHeight)
 
@@ -26,7 +26,7 @@ class Animacao {
     anima() {
         this.posicao++
 
-        if (this.posicao > (this.sprite.x * this.sprite.y - 1))
+        if (this.posicao > (this.sprite.qtd - 1))
             this.posicao = 0
     }
 }
