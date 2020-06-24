@@ -1,21 +1,33 @@
-class Personagem {
-    constructor(imagem) {
-        this.imagem = imagem
-        this.posicao = 0;
+class Personagem extends Animacao {
+
+    constructor(imagem, sprite, dx, dy, dWidth, dHeight, sWidth, sHeight) {
+        super(imagem, sprite, dx, dy, dWidth, dHeight, sWidth, sHeight);
+
+        this.yInicial = height - dHeight;
+        this.dy = this.yInicial;
+
+        this.velocidadeDoPulo = 0;
+        this.gravidade = 3;
     }
 
-    exibe() {
-        image(this.imagem, 0, height - 135, 110, 135,
-            (this.posicao % 4 * 220),
-            (parseInt(this.posicao / 4) * 270),
-            220, 270)
-        this.anima()
+    pula() {
+        this.velocidadeDoPulo = -30
     }
 
-    anima() {
-        this.posicao++
+    aplicaGravidade() {
+        this.dy += this.velocidadeDoPulo;
+        this.velocidadeDoPulo += this.gravidade;
 
-        if (this.posicao > 15)
-            this.posicao = 0
+        if (this.dy > this.yInicial) {
+            this.dy = this.yInicial;
+        }
+    }
+
+    estaColidindo(inimigo) {
+        const precisao = .7;
+        return collideRectRect(
+            this.dx, this.dy, this.dWidth * precisao, this.dHeight * precisao,
+            inimigo.dx, inimigo.dy, inimigo.dWidth * precisao, inimigo.dHeight * precisao
+        )
     }
 }
