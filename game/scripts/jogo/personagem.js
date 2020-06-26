@@ -10,8 +10,9 @@ class Personagem extends Animacao {
         this.pulos = 0;
     }
 
-    pula() {
+    pula(somDoPulo) {
         if (this.pulos < 2) {
+            somDoPulo.play();
             this.velocidadeDoPulo = -30;
             this.pulos++;
         }
