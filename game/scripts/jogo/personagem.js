@@ -8,6 +8,7 @@ class Personagem extends Animacao {
         this.velocidadeDoPulo = 0;
         this.gravidade = 3;
         this.pulos = 0;
+        this.invencivel = false;
     }
 
     pula(somDoPulo) {
@@ -28,7 +29,19 @@ class Personagem extends Animacao {
         }
     }
 
+    tornaInvencivel() {
+        this.invencivel = true;
+
+        setTimeout(() => {
+            this.invencivel = false;
+        }, 1000)
+    }
+
     estaColidindo(inimigo) {
+
+        if (this.invencivel)
+            return false;
+
         const precisao = .7;
         // noFill()
         // rect(

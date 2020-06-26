@@ -21,5 +21,5 @@ function draw() {
 }
 
 function keyPressed() {
-    jogo.keyPressed(key)
+    cenas[cenaAtual].keyPressed(key)
 }

@@ -5,13 +5,16 @@ let imagemInimigo;
 let imagemInimigoVoador;
 let imagemInimigoGrande;
 let imagemGameOver;
+let imagemVida;
 
 let fonteTelaInicial;
 
 let somDoJogo;
 let somDoPulo;
 
+let config
 let cenario;
+let vida;
 let pontuacao;
 let personagem;
 

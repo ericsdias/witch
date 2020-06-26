@@ -5,6 +5,9 @@ class TelaInicial {
 
     }
 
+    keyPressed(key) {
+    }
+
     draw() {
         this._imagemDeFundo();
         this._texto();
